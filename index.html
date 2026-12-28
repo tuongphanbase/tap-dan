@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tập đàn bầu, đàn tranh</title>
+<meta name="description" content="Tập đàn bầu và đàn tranh theo từng nốt: nghe nốt mẫu, đánh theo, trang nghe qua micro và báo cao hay thấp.">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Tập đàn bầu, đàn tranh</h1>
+  <p class="soft">Nghe nốt mẫu, đánh theo, trang nghe qua micro và báo nốt cao hay thấp. Tiếng chỉ được tính ngay trên máy bạn, không ghi lại, không gửi đi đâu.</p>
+</header>
+
+<div class="wrap">
+  <aside class="side">
+    <section class="box" aria-label="Cây đàn">
+      <h2>Cây đàn</h2>
+      <div class="seg" role="radiogroup" aria-label="Nhạc cụ">
+        <label><input type="radio" name="inst" value="tranh" checked> Đàn tranh</label>
+        <label><input type="radio" name="inst" value="bau"> Đàn bầu</label>
+      </div>
+      <label class="field">Nốt hò là
+        <span class="row"><select id="hoPitch" aria-label="Tên nốt hò"></select><select id="hoOct" aria-label="Quãng tám của hò"></select></span>
+      </label>
+      <label class="field">Hơi
+        <select id="mode"><option value="bac">Hơi Bắc (hò xự xang xê cống)</option><option value="nam">Hơi Nam</option></select>
+      </label>
+      <label class="field">Tốc độ nghe mẫu <output id="bpmText"></output>
+        <input type="range" id="bpm" min="40" max="140" step="2">
+      </label>
+      <label class="field">Độ chặt
+        <select id="tol"><option value="50">Dễ, lệch tới 50 cent</option><option value="35" selected>Vừa, lệch tới 35 cent</option><option value="20">Khó, lệch tới 20 cent</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="fold" checked> Lệch quãng tám vẫn tính</label>
+    </section>
+
+    <section class="box" aria-label="Bài tập">
+      <h2>Bài tập</h2>
+      <nav id="list"></nav>
+    </section>
+  </aside>
+
+  <main>
+    <section class="box lesson" aria-labelledby="title">
+      <h2 id="title"></h2>
+      <p id="about" class="soft"></p>
+      <ol id="notes" class="notes" aria-label="Các nốt của bài"></ol>
+      <div class="actions">
+        <button type="button" class="btn" id="demo">Nghe mẫu</button>
+        <button type="button" class="btn main" id="start">Bắt đầu tập</button>
+        <button type="button" class="btn" id="stop" hidden>Dừng</button>
+        <button type="button" class="btn quiet" id="again">Tập lại từ đầu</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <section class="box tuner" aria-labelledby="tunerTitle">
+      <h2 id="tunerTitle">Trang đang nghe</h2>
+      <div class="readout">
+        <b id="heard">–</b>
+        <span id="heardPitch" class="soft"></span>
+      </div>
+      <div class="meter" aria-hidden="true"><span class="zone" id="zone"></span><span class="mid"></span><span class="needle" id="needle"></span></div>
+      <p class="scale soft"><span>thấp</span><span id="centsText">0 cent</span><span>cao</span></p>
+      <p class="soft small">Khi không tập bài, khung này dùng để lên dây: đánh từng dây và chỉnh cho kim về giữa. Nếu trang không nghe ra, đưa đàn gần micro hơn và tắt quạt, nhạc nền.</p>
+      <button type="button" class="btn" id="tune">Mở micro để lên dây</button>
+    </section>
+
+    <section class="box help small soft">
+      <h2>Cách đọc nốt</h2>
+      <p>Dấu ' là cao hơn một quãng tám, dấu , là thấp hơn một quãng tám. Mũi tên ↑½, ↑1 là nhấn dây (đàn tranh) hoặc đẩy cần (đàn bầu) lên nửa cung, một cung. Nốt to hơn là nốt dài hơn. Bấm vào một nốt để nghe riêng nốt đó.</p>
+      <p>Trang chờ bạn đánh đúng từng nốt rồi mới sang nốt sau, nên cứ tập chậm. Hai nốt giống nhau liền nhau thì ngắt tiếng rồi đánh lại.</p>
+      <p>Mọi bài tập và giai điệu ở đây đều tự soạn cho trang này. Mã nguồn: <a href="https://github.com/tuongphanbase/tap-dan">tuongphanbase/tap-dan</a>.</p>
+    </section>
+  </main>
+</div>
+
+<script src="lib.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="audio.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
