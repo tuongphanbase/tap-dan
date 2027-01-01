@@ -6,7 +6,8 @@ const read = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 
 test('trang nạp đúng tệp, đúng thứ tự', () => {
   const html = read('index.html');
-  const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1])
+    .filter((f) => !f.startsWith('/retro/')); // giao diện chung ở gốc tuongphanbase.github.io
   assert.deepEqual(scripts, ['lib.js', 'data.js', 'audio.js', 'app.js']);
   for (const f of [...scripts, 'style.css']) { assert.ok(html.includes(f)); assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f); }
   assert.ok(html.includes('name="viewport"'));
